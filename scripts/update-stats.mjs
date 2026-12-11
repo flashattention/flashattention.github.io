@@ -45,7 +45,7 @@ put('jelly', () => {
   const days = Math.round((Date.parse(last) - Date.parse(first)) / 864e5) + 1;
   const files = git(JELLY, 'ls-files', '-z').split('\0').filter((f) => /\.(m|c)?js$/.test(f) && !f.includes('node_modules/'));
   let lines = 0; for (const f of files) { const s = fs.readFileSync(path.join(JELLY, f), 'utf8'); for (let i = 0; i < s.length; i++) if (s.charCodeAt(i) === 10) lines++; }
-  return { games: games.size, days, asof: last.replaceAll('-', '.'), lines: num(Math.floor(lines / 1000) * 1000) };
+  return { games: games.size, days, asof: last.replaceAll('-', '.'), lines: num(Math.round(lines / 1000) * 1000) /* job-autopilot 마스터 문서(src/facts.py)와 같은 반올림 */ };
 });
 put('jelly', () => { // 운영 지표 문서 (tools/metrics.mjs로 뽑아 커밋한 값)
   const md = read(JELLY, 'docs/metrics.md');
