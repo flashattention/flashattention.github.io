@@ -158,15 +158,15 @@
           <dl class="facts">
             <div><dt>카드</dt><dd>토픽 20개 · 모델, 에이전트, 오픈 웨이트, 연구 4분류</dd></div>
             <div><dt>내용</dt><dd>한국어 2문장 요약, 대표 수치, 비교 막대, 화제 근거</dd></div>
-            <div><dt>갱신</dt><dd>매일 아침 7시 GitHub Actions에서 Claude Code가 조사·작성</dd></div>
+            <div><dt>갱신</dt><dd>매일 아침 7시경 Claude 예약 작업이 조사·작성해 푸시</dd></div>
             <div><dt>미리보기</dt><dd>원문의 og:image를 찾아 보여 주는 서버리스 함수</dd></div>
           </dl>
           <ul class="wins">
             <li><b>기준을 글로</b> 화제도는 여러 매체·커뮤니티 언급량과 Hugging Face 일간 논문 순위로 보고, 경영·투자·정책 뉴스는 뺍니다. 날짜와 수치를 웹에서 확인하지 못한 토픽은 싣지 않습니다.</li>
-            <li><b>링크 규칙</b> 공식 소개 글 → 잘 정리한 해설 → 논문 페이지 순으로 고르고, 모델 페이지·목록 페이지·사이트 홈은 쓰지 않습니다. 배포 전에 검사 스크립트가 카드 수, 형식, 링크 종류를 확인합니다.</li>
+            <li><b>링크 규칙</b> 공식 소개 글 → 잘 정리한 해설 → 논문 페이지 순으로 고르고, 모델 페이지·목록 페이지·사이트 홈은 쓰지 않습니다. 푸시 전에 JSON 형식, 카드 20개, 모든 링크의 https 여부를 확인합니다.</li>
           </ul>
           <p class="role"><b>맡은 일</b> 토픽 선정 기준과 링크 규칙 설계, 카드 형식과 화면 설계, 결과 검수. 구현과 매일의 조사는 AI 에이전트가 합니다.</p>
-          <ul class="tags"><li>HTML·CSS·JS</li><li>Vercel Functions</li><li>GitHub Actions</li><li>Claude Code</li></ul>
+          <ul class="tags"><li>HTML·CSS·JS</li><li>Vercel Functions</li><li>Claude Code</li></ul>
           <p class="links"><a class="go" href="https://llm-agent-news.vercel.app/" rel="noopener" target="_blank">오늘의 토픽 보기</a><a href="https://github.com/flashattention/llm-agent-daily" rel="noopener" target="_blank">GitHub 저장소</a></p>
         </div>
       </article>
@@ -203,7 +203,7 @@
           <h2 id="equestrian-title">Equestrian: Fourbridge</h2>
           <p class="sum">사실적인 맵 41개와 50여 종의 말, 50여 명의 NPC, 160여 개의 장비로 승마·육성, RPG, 사냥, 레이싱 장르를 한 게임에 결합한 3D 웹게임입니다. 말과 동물, 마을, 날씨까지 외부 모델 없이 코드로 만들었습니다. 지금은 데모 단계이고, 고도화한 뒤 스팀에 출시할 예정입니다.</p>
           <dl class="facts">
-            <div><dt>말</dt><dd>실제 품종 44종(크기·체형·속도가 실제 값), 특별한 말 12종과 페가수스 비행</dd></div>
+            <div><dt>말</dt><dd>실제 품종 44종(크기·체형·속도가 실제 값), 특별한 말 13종과 페가수스 비행</dd></div>
             <div><dt>세계</dt><dd>자유필드 맵 41종, 실존 동물 213종, 날씨·계절·밤낮</dd></div>
             <div><dt>성장</dt><dd>네 마을의 견습과 1차 전직 12직업, 직업별 스킬, 던전 4곳, 레이싱</dd></div>
             <div><dt>생활</dt><dd>마구간과 집 꾸미기, 마을 가게, 업적과 히든 퀘스트</dd></div>
@@ -249,7 +249,7 @@
           <dl class="facts">
             <div><dt>카피좀비</dt><dd>1인칭 좀비 슈터 · 전장 6곳, 좀비 72종, 보스 18종, 4개 언어</dd></div>
             <div><dt>쥐구멍에도 볕 들 날</dt><dd>3D 액션 어드벤처 · SDF 조형과 털 셰이더로 빚은 캐릭터</dd></div>
-            <div><dt>NEXUS-77</dt><dd>사이버펑크 FPS 스토리 · 챕터 3개 연속 플레이</dd></div>
+            <div><dt>NEXUS-77</dt><dd>사이버펑크 FPS 스토리 · 5챕터 캠페인과 엔딩 3종</dd></div>
           </dl>
           <p class="role"><b>맡은 일</b> 기획, 그래픽 방향, 플레이 검수. 구현은 AI 코딩 에이전트와 함께 했습니다.</p>
           <ul class="tags"><li>three.js</li><li>Vite</li><li>TypeScript</li><li>Capacitor</li><li>Vercel</li><li>Claude Code</li></ul>
