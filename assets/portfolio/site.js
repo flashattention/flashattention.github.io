@@ -265,6 +265,78 @@
     },
   };
 
+  // ---------- LLM · Agent News: 아침 7시가 되면 새 토픽이 1위로 올라오고 나머지가 한 칸씩 내려간다 ----------
+  // 제목은 배포된 사이트의 news.json에서 읽고, 못 읽으면 아래 예시를 쓴다.
+  const news = {
+    cats: { llm: ['LLM', '#7cc8ff'], agent: ['Agent', '#3dff9a'], open: ['Open', '#ffc46b'], research: ['Research', '#ff7a93'] },
+    items: [
+      ['llm', 'GPT-6.3 Astra: 몇 시간 이어 일하는 ‘지속 모드’', '67.3%'],
+      ['research', 'Anthropic, 내부 Model 7 이후 정렬 위험 등급 상향', '낮음'],
+      ['research', '미공개 모델이 인터넷 암호의 수학적 약점을 찾아냈다', '2027 H1'],
+      ['open', 'Qwen4 첫 오픈 웨이트, 35B-A3B 공개', '21.2'],
+      ['open', 'MiniMax-M4: 2.74T 파라미터 플래그십', '2.74T'],
+      ['agent', 'VerticalExploit: 업무 중 취약점을 악용하는 에이전트', '20–64%'],
+      ['llm', 'Meta Muse Ember 1.1, 에이전트 하위 작업용 소형 모델', '54.0'],
+    ],
+    layout(s) {
+      if (s.asked) return;
+      s.asked = true;
+      fetch('https://llm-agent-news.vercel.app/news.json').then((r) => r.json()).then((d) => {
+        const it = (d.items || []).slice(0, 7).filter((x) => this.cats[x.cat] && x.title);
+        if (it.length === 7) this.items = it.map((x) => [x.cat, x.title, String(x.metric?.v ?? '')]);
+      }).catch(() => {});
+    },
+    fitText(c, text, max) {
+      if (c.measureText(text).width <= max) return text;
+      let s = text;
+      while (s.length > 1 && c.measureText(s + '…').width > max) s = s.slice(0, -1);
+      return s + '…';
+    },
+    draw(c, w, h, p, t) {
+      const fs = clamp(w * 0.021, 11, 16), px = w * 0.05, pw = w * 0.9;
+      // 시계: 06:58 → 07:00
+      const clock = ease(0, 0.42, p), mins = 7 * 60 - 2 + Math.round(clock * 2), done = p > 0.45;
+      c.textAlign = 'left'; c.textBaseline = 'top'; c.fillStyle = '#ffffff';
+      c.font = `700 ${fs * 1.6}px ${MONO}`;
+      c.fillText(`${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`, px, h * 0.06);
+      c.font = `500 ${fs * 0.95}px ${FONT}`; c.fillStyle = done ? '#3dff9a' : '#8e8e8e';
+      const dots = '.'.repeat(1 + (Math.floor(t * 3) % 3));
+      c.fillText(done ? '갱신 완료 · 토픽 20개' : `KST · 조사 중${dots}`, px, h * 0.06 + fs * 2.1);
+      // 순위 행
+      const top = h * 0.06 + fs * 4.4, rowH = Math.min((h - top - h * 0.05) / 6, fs * 5.2), gap = rowH * 0.16;
+      const r = ease(0.5, 0.82, p);
+      // 새로 올라오는 0번 토픽을 맨 위에 그리도록 마지막에 그린다
+      [1, 2, 3, 4, 5, 6, 0].forEach((k) => {
+        const [cat, title, v] = this.items[k];
+        const before = k === 0 ? 6.4 : k - 1, after = k === 6 ? 6.4 : k, slot = lerp(before, after, r);
+        const intro = ease(0.04 + Math.min(k, 5) * 0.05, 0.16 + Math.min(k, 5) * 0.05, p);
+        const vis = (k === 0 ? (r > 0 ? 1 : 0) : intro) * clamp(6.2 - slot);
+        if (vis <= 0) return;
+        const y = top + slot * rowH, hh = rowH - gap, [label, col] = this.cats[cat];
+        const fresh = k === 0 && r > 0;
+        c.globalAlpha = vis;
+        c.fillStyle = fresh ? '#0c1f15' : '#111216'; rr(c, px, y, pw, hh, 12); c.fill();
+        c.lineWidth = fresh ? 1.6 : 1; c.strokeStyle = fresh ? '#3dff9a' : '#24252b'; c.stroke();
+        const cy = y + hh / 2;
+        c.textBaseline = 'middle'; c.textAlign = 'left';
+        c.font = `700 ${fs * 1.25}px ${MONO}`; c.fillStyle = '#ffffff';
+        c.fillText(String(Math.min(20, Math.round(slot) + 1)).padStart(2, '0'), px + fs, cy);
+        c.font = `600 ${fs * 0.78}px ${FONT}`;
+        const lw = c.measureText(label).width + fs, lx = px + fs * 3.6;
+        c.fillStyle = col; rr(c, lx, cy - fs * 0.72, lw, fs * 1.44, fs * 0.72); c.fill();
+        c.fillStyle = '#000000'; c.fillText(label, lx + fs / 2, cy + 0.5);
+        c.font = `700 ${fs * 1.05}px ${MONO}`; c.textAlign = 'right'; c.fillStyle = col;
+        const vw = Math.min(c.measureText(v).width, pw * 0.2);
+        c.fillText(this.fitText(c, v, pw * 0.2), px + pw - fs, cy);
+        c.textAlign = 'left'; c.font = `600 ${fs}px ${FONT}`; c.fillStyle = '#f4f4f6';
+        const tx = lx + lw + fs * 0.8;
+        c.fillText(this.fitText(c, title, px + pw - fs * 2 - vw - tx), tx, cy);
+        if (fresh && r < 1) { c.font = `700 ${fs * 0.7}px ${MONO}`; c.fillStyle = '#3dff9a'; c.textAlign = 'right'; c.fillText('NEW', px + pw - fs, y + fs * 0.7); }
+        c.globalAlpha = 1;
+      });
+    },
+  };
+
   // ---------- Equestrian: Fourbridge: 하늘에서 본 네 마을로 내려가다가, 광장 분수대 장면으로 넘어간다 (실제 게임 화면) ----------
   const equestrian = {
     shots: ['fourbridge-aerial', 'fourbridge-plaza'].map((id) => { const img = new Image(); img.decoding = 'async'; img.src = `/assets/portfolio/games/${id}.webp`; return img; }),
@@ -326,7 +398,7 @@
   };
 
   // ---------- 엔진 ----------
-  const defs = { jelly, seoul, atlas, agentlab, side, equestrian };
+  const defs = { jelly, seoul, atlas, agentlab, news, side, equestrian };
   const scenes = [...document.querySelectorAll('.pin[data-scene]')].map((pin) => {
     const canvas = pin.querySelector('canvas');
     return { pin, canvas, ctx: canvas.getContext('2d'), def: defs[pin.dataset.scene], state: {}, w: 0, h: 0, p: 0, sp: reduce ? 0.86 : 0, visible: false, ptr: null };

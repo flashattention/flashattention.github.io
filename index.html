@@ -61,6 +61,7 @@
     <ol class="index" aria-label="프로젝트 바로가기">
       <li><a href="#jelly" data-c="jelly"><b>젤리 게임즈</b><span>링크 하나로 같이 하는 웹게임 <span data-stat="jelly.games">20</span>종</span></a></li>
       <li><a href="#agentlab" data-c="agentlab"><b>AgentLab</b><span>에이전트를 배우고 설계하는 곳</span></a></li>
+      <li><a href="#news" data-c="news"><b>LLM · Agent News</b><span>매일 아침 고른 기술 토픽 20개</span></a></li>
       <li><a href="#seoul" data-c="seoul"><b>젤리 서울 러너</b><span>실시간 공공데이터로 만든 서울</span></a></li>
       <li><a href="#equestrian" data-c="equestrian"><b>Equestrian: Fourbridge</b><span>말을 키우고 달리는 3D RPG</span></a></li>
       <li><a href="#atlas" data-c="atlas"><b>Latent Atlas</b><span>돌려 보는 머신러닝 도감</span></a></li>
@@ -143,6 +144,30 @@
           <p class="role"><b>맡은 일</b> 커리큘럼과 제품 기획, 사용 경험 설계, 강의와 코드 검수. 구현은 AI 코딩 에이전트와 함께 했습니다.</p>
           <ul class="tags"><li>Next.js</li><li>React Flow</li><li>FastAPI</li><li>LangGraph</li><li>Supabase</li><li>Cloud Run</li></ul>
           <p class="links"><a class="go" href="https://agentlab-ai.vercel.app" rel="noopener" target="_blank">직접 써 보기</a><a href="https://github.com/flashattention/agent-lab" rel="noopener" target="_blank">GitHub 저장소</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="pin" id="news" data-scene="news" aria-labelledby="news-title">
+      <article class="card card-news">
+        <div class="scene"><canvas aria-hidden="true"></canvas></div>
+        <div class="copy">
+          <p class="kind">매일 갱신되는 큐레이션 · 공개 서비스</p>
+          <h2 id="news-title">LLM · Agent News</h2>
+          <p class="sum">최근 열흘 동안 LLM과 AI 에이전트 분야에서 가장 화제가 된 기술 토픽 20개를 화제 순으로 보여 주는 사이트입니다. 매일 아침 에이전트가 새로 조사해 카드를 다시 만들고, 각 카드는 읽으면서 공부가 되는 원문으로 이어집니다.</p>
+          <dl class="facts">
+            <div><dt>카드</dt><dd>토픽 20개 · 모델, 에이전트, 오픈 웨이트, 연구 4분류</dd></div>
+            <div><dt>내용</dt><dd>한국어 2문장 요약, 대표 수치, 비교 막대, 화제 근거</dd></div>
+            <div><dt>갱신</dt><dd>매일 아침 7시 GitHub Actions에서 Claude Code가 조사·작성</dd></div>
+            <div><dt>미리보기</dt><dd>원문의 og:image를 찾아 보여 주는 서버리스 함수</dd></div>
+          </dl>
+          <ul class="wins">
+            <li><b>기준을 글로</b> 화제도는 여러 매체·커뮤니티 언급량과 Hugging Face 일간 논문 순위로 보고, 경영·투자·정책 뉴스는 뺍니다. 날짜와 수치를 웹에서 확인하지 못한 토픽은 싣지 않습니다.</li>
+            <li><b>링크 규칙</b> 공식 소개 글 → 잘 정리한 해설 → 논문 페이지 순으로 고르고, 모델 페이지·목록 페이지·사이트 홈은 쓰지 않습니다. 배포 전에 검사 스크립트가 카드 수, 형식, 링크 종류를 확인합니다.</li>
+          </ul>
+          <p class="role"><b>맡은 일</b> 토픽 선정 기준과 링크 규칙 설계, 카드 형식과 화면 설계, 결과 검수. 구현과 매일의 조사는 AI 에이전트가 합니다.</p>
+          <ul class="tags"><li>HTML·CSS·JS</li><li>Vercel Functions</li><li>GitHub Actions</li><li>Claude Code</li></ul>
+          <p class="links"><a class="go" href="https://llm-agent-news.vercel.app/" rel="noopener" target="_blank">오늘의 토픽 보기</a><a href="https://github.com/flashattention/llm-agent-daily" rel="noopener" target="_blank">GitHub 저장소</a></p>
         </div>
       </article>
     </section>

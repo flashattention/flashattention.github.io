@@ -37,7 +37,7 @@ ul, ol { list-style: none; }
 @keyframes rise { to { transform: none; } }
 .lede { max-width: 62ch; margin-top: clamp(22px, 4vh, 40px); font-size: clamp(17px, 1.5vw, 20px); color: var(--ink-2); opacity: 0; animation: fade 0.8s 0.7s forwards; }
 @keyframes fade { to { opacity: 1; } }
-.index { margin-top: clamp(36px, 7vh, 72px); display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); opacity: 0; animation: fade 0.8s 0.9s forwards; }
+.index { margin-top: clamp(36px, 7vh, 72px); display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); opacity: 0; animation: fade 0.8s 0.9s forwards; }
 .index a { display: block; padding: 16px 16px 18px 0; text-decoration: none; border-bottom: 1px solid var(--line); height: 100%; position: relative; }
 .index a::before { content: ''; position: absolute; left: 0; top: -1px; height: 3px; width: 0; background: var(--c); transition: width 0.35s; }
 .index a:hover::before, .index a:focus-visible::before { width: calc(100% - 16px); }
@@ -47,6 +47,7 @@ ul, ol { list-style: none; }
 .index [data-c='seoul'] { --c: #f08a24; }
 .index [data-c='atlas'] { --c: #3aa7c9; }
 .index [data-c='agentlab'] { --c: #ffffff; }
+.index [data-c='news'] { --c: #3dff9a; }
 .index [data-c='side'] { --c: #ff9a3c; }
 .index [data-c='equestrian'] { --c: #e3a04a; }
 
@@ -117,6 +118,11 @@ a.go:hover { transform: translateY(-2px); }
 .card-agentlab { --card-bg: #000000; --card-ink: #fafafa; --card-muted: #8c8c8c; --card-line: #242424; --card-accent: #ffffff; --card-on-accent: #000000; --card-warn: #fbbf24; --card-display: 'JetBrains Mono', ui-monospace, monospace; }
 .card-agentlab { box-shadow: inset 0 0 0 1px #262626; }
 .card-agentlab h2 { font-weight: 700; letter-spacing: -0.04em; }
+
+.card-news { --card-bg: #0e0f12; --card-ink: #f4f4f6; --card-muted: #9a9aa3; --card-line: #26272d; --card-accent: #3dff9a; --card-on-accent: #04140b; --scene-bg: #000000; }
+.card-news h2 { font-weight: 800; letter-spacing: -0.04em; }
+.card-news .wins li:nth-child(2n) { border-left-color: #7cc8ff; }
+.card-news .wins li:nth-child(2n) b { color: #7cc8ff; }
 
 /* 이력 */
 .about { max-width: 1320px; margin: 0 auto; padding: clamp(64px, 12vh, 140px) clamp(18px, 4vw, 48px); }

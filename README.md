@@ -6,7 +6,7 @@ AI 코딩 에이전트와 함께 만든 프로젝트, 일하는 방식, 연구�
 
 | 주소 | 내용 |
 |---|---|
-| [`/`](https://flashattention.github.io/) | 포트폴리오. 대표 프로젝트 4개(젤리 게임즈, AgentLab, 젤리 서울 러너, Latent Atlas)와 사이드 게임 카드, AI 에이전트와 일하는 방식, 그 밖의 프로젝트, 이력, 연락처 |
+| [`/`](https://flashattention.github.io/) | 포트폴리오. 대표 프로젝트(젤리 게임즈, AgentLab, LLM · Agent News, 젤리 서울 러너, Equestrian: Fourbridge, Latent Atlas)와 사이드 게임 카드, AI 에이전트와 일하는 방식, 그 밖의 프로젝트, 이력, 연락처 |
 | [`/games/`](https://flashattention.github.io/games/) | 사이드 게임 3편(카피좀비, 쥐구멍에도 볕 들 날, NEXUS-77). 첫 화면의 사이드 게임 카드에서 넘어옴 |
 | `/about/` | 포트폴리오의 이력 섹션(`/#about`)으로 이동 |
 | `/categories/…`, 각 글 주소 | 예전에 쓴 머신러닝·NLP 학습 글 (`_posts/`) |
