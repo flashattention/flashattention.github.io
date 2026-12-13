@@ -1,5 +1,5 @@
 // 프로젝트 저장소에서 사이트 수치를 다시 계산해 index.html과 assets/portfolio/stats.json을 고친다.
-//   쓰는 법: node scripts/update-stats.mjs <jelly-city> <agent-lab> <latent-atlas> [그 밖의 프로젝트 저장소 ...]
+//   쓰는 법: node scripts/update-stats.mjs <jelly-city> <agent-lab> <latent-atlas> <programming-hub> [그 밖의 프로젝트 저장소 ...]
 //   그 밖의 저장소는 에이전트 공동 작성 커밋 합계(all.*)에만 쓴다.
 //   HTML의 <span data-stat="키">값</span> 내용과 data-tpl="…{키}…"가 붙은 태그의 content 속성을 바꾼다.
 //   어떤 값을 못 구하면 경고만 내고 그 키는 기존 값을 그대로 둔다.
@@ -9,8 +9,8 @@ import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const [JELLY, AGENT, ATLAS, ...EXTRA] = process.argv.slice(2).map((p) => path.resolve(p));
-if (!ATLAS) { console.error('usage: node scripts/update-stats.mjs <jelly-city> <agent-lab> <latent-atlas> [repo ...]'); process.exit(2); }
+const [JELLY, AGENT, ATLAS, HUB, ...EXTRA] = process.argv.slice(2).map((p) => path.resolve(p));
+if (!HUB) { console.error('usage: node scripts/update-stats.mjs <jelly-city> <agent-lab> <latent-atlas> <programming-hub> [repo ...]'); process.exit(2); }
 
 const read = (...p) => fs.readFileSync(path.join(...p), 'utf8');
 const git = (dir, ...args) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', maxBuffer: 1 << 28, env: { ...process.env, TZ: 'Asia/Seoul' } });
@@ -22,7 +22,7 @@ const put = (group, fn) => { try { Object.assign(stats, Object.fromEntries(Objec
 // ---------- 사이트에 실린 개인 프로젝트 전체: 최근 30일 동안 AI 에이전트와 공동 작성한 커밋 ----------
 // 기간은 실행 시각에서 30일 전까지(커밋 시각 기준). 매일 아침 실행하므로 기간도 하루씩 움직인다.
 put('all', () => {
-  const repos = [JELLY, AGENT, ATLAS, ...EXTRA];
+  const repos = [JELLY, AGENT, ATLAS, HUB, ...EXTRA];
   const since = new Date(Date.now() - 30 * 864e5).toISOString();
   let agent = 0;
   for (const dir of repos) {
@@ -84,6 +84,20 @@ put('agentlab', () => {
   const patterns = (pat.match(/^ {4}id: "/gm) || []).length;
   if (!lessons || !patterns) throw new Error('강의나 패턴을 못 찾음');
   return { modules: modules.length, lessons, patterns };
+});
+
+// ---------- Programming Hub ----------
+put('hub', () => {
+  const files = git(HUB, 'ls-files', '-z', 'frontend/content/courses').split('\0').filter((f) => f.endsWith('/lesson.md'));
+  const courses = new Set(files.map((f) => f.split('/')[3])).size;
+  let minutes = 0;
+  for (const f of files) {
+    const fm = read(HUB, f).match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    const m = fm && fm[1].match(/^duration:\s*(\d+)/m);
+    if (m) minutes += Number(m[1]);
+  }
+  if (!courses || !files.length) throw new Error('강의를 못 찾음');
+  return { courses, lessons: files.length, hours: Math.floor(minutes / 60) };
 });
 
 // ---------- Latent Atlas ----------

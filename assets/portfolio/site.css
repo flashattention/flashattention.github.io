@@ -44,6 +44,7 @@ ul, ol { list-style: none; }
 .index b { display: block; font-family: var(--display); font-size: clamp(17px, 1.6vw, 22px); font-weight: 800; letter-spacing: -0.02em; }
 .index span { display: block; font-size: 14px; color: var(--ink-2); margin-top: 2px; }
 .index [data-c='jelly'] { --c: #ff5d8f; }
+.index [data-c='hub'] { --c: #4f7cff; }
 .index [data-c='seoul'] { --c: #f08a24; }
 .index [data-c='atlas'] { --c: #3aa7c9; }
 .index [data-c='agentlab'] { --c: #ffffff; }
@@ -77,6 +78,11 @@ a.go:hover { transform: translateY(-2px); }
 
 .card-jelly { --card-bg: #ffeef2; --card-ink: #3b1c2a; --card-muted: #7d5565; --card-line: #f3c9d5; --card-accent: #e8336f; --card-display: 'Jua', var(--body); }
 .card-jelly h2 { letter-spacing: -0.01em; font-weight: 400; }
+/* Programming Hub: 종이색 바탕에 강의 옆 IDE가 붙은 학습 화면 */
+.card-hub { --card-bg: #f4f1e8; --card-ink: #1b1b20; --card-muted: #66635b; --card-line: #ddd6c6; --card-accent: #2f5cff; --card-on-accent: #ffffff; --scene-bg: #e9e4d7; }
+.card-hub h2 { font-weight: 800; letter-spacing: -0.04em; }
+.card-hub .wins li:nth-child(2n) { border-left-color: #0f8a53; }
+.card-hub .wins li:nth-child(2n) b { color: #0f7a4a; }
 .card-seoul { --card-bg: #0d1430; --card-ink: #f1f3ff; --card-muted: #a9b2d6; --card-line: #2a3564; --card-accent: #ffc857; --card-on-accent: #1a1405; }
 .card-atlas { --card-bg: #e9f0ee; --card-ink: #14303f; --card-muted: #4e6873; --card-line: #c2d2d0; --card-accent: #17627c; }
 .card-atlas h2 { font-weight: 600; }

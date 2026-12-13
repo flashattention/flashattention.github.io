@@ -10,6 +10,7 @@
   const rng = (seed) => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
   const FONT = "'Pretendard Variable', Pretendard, sans-serif";
   const MONO = "'JetBrains Mono', ui-monospace, monospace";
+  const CODE = "'JetBrains Mono', 'Pretendard Variable', Pretendard, ui-monospace, monospace";
   const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
 
   // ---------- 젤리 게임즈: 게임 수만큼 젤리가 떨어져 자리를 잡는다 (수는 data-stat="jelly.games", 매일 아침 갱신) ----------
@@ -64,6 +65,164 @@
       const n = s.blobs.filter((b) => p > b.gate).length;
       c.fillStyle = '#b0577a'; c.font = `600 ${Math.max(13, w * 0.022)}px ${FONT}`; c.textAlign = 'left'; c.textBaseline = 'bottom';
       c.fillText(`${n} / ${GAMES}`, w * 0.045, h - h * 0.04);
+    },
+  };
+
+  // ---------- Programming Hub: 강의 옆 IDE에 코드가 채워지고, 실행과 채점이 통과한다 ----------
+  const hub = {
+    syn: { kw: '#c792ea', fn: '#82aaff', str: '#a5d6a7', num: '#f78c6c', p: '#d6deeb', com: '#6b7280' },
+    courses: [['FDE', '#2f5cff'], ['Python', '#3776ab'], ['Rust', '#b7410e'], ['TypeScript', '#3178c6'], ['RAG', '#0f9d58']],
+    code: [
+      [['# 피보나치 수열을 지연 평가로 만든다', 'com']],
+      [['def', 'kw'], [' fib', 'fn'], ['(n):', 'p']],
+      [['    a, b = ', 'p'], ['0', 'num'], [', ', 'p'], ['1', 'num']],
+      [['    for ', 'kw'], ['_', 'p'], [' in ', 'kw'], ['range', 'fn'], ['(n):', 'p']],
+      [['        yield ', 'kw'], ['a', 'p']],
+      [['        a, b = b, a + b', 'p']],
+      [],
+      [['for ', 'kw'], ['x', 'p'], [' in ', 'kw'], ['fib', 'fn'], ['(', 'p'], ['8', 'num'], ['):', 'p']],
+      [['    print', 'fn'], ['(x, end=', 'p'], ['" "', 'str'], [')', 'p']],
+      [],
+      [['# 테스트', 'com']],
+      [['assert', 'kw'], [' list', 'fn'], ['(', 'p'], ['fib', 'fn'], ['(', 'p'], ['5', 'num'], [')) == ', 'p'], ['[0, 1, 1, 2, 3]', 'str']],
+      [['assert', 'kw'], [' next', 'fn'], ['(', 'p'], ['fib', 'fn'], ['(', 'p'], ['1', 'num'], [')) == ', 'p'], ['0', 'num']],
+    ],
+    draw(c, w, h, p, t) {
+      c.fillStyle = '#f4f1e8'; c.fillRect(0, 0, w, h);
+      c.fillStyle = 'rgba(27,27,32,.06)';
+      for (let x = 12; x < w; x += 22) for (let y = 12; y < h; y += 22) c.fillRect(x, y, 1.4, 1.4);
+
+      const open = ease(0.01, 0.08, p);
+      if (!open) return;
+      const pad = Math.min(w, h) * 0.055, wx = pad, wy = pad * 0.8, ww = w - pad * 2, wh = h - pad * 1.6;
+      if (ww < 40 || wh < 40) return;
+      const fs = clamp(w * 0.018, 10, 15), chrome = fs * 3.2, radius = Math.min(16, fs * 1.2);
+      c.save(); c.globalAlpha = open;
+      c.shadowColor = 'rgba(60,50,25,.22)'; c.shadowBlur = Math.min(40, w * 0.05); c.shadowOffsetY = 10;
+      c.fillStyle = '#fffdf8'; rr(c, wx, wy, ww, wh, radius); c.fill();
+      c.shadowColor = 'transparent';
+      c.save(); rr(c, wx, wy, ww, wh, radius); c.clip();
+      c.fillStyle = '#ece7db'; c.fillRect(wx, wy, ww, chrome);
+      ['#ff6058', '#ffbd2e', '#28c840'].forEach((col, i) => { c.fillStyle = col; c.beginPath(); c.arc(wx + fs * (1.1 + i * 0.95), wy + chrome / 2, fs * 0.3, 0, 7); c.fill(); });
+      // 주소창
+      const url = 'programming-hub-mauve.vercel.app';
+      c.font = `500 ${Math.max(9, fs * 0.78)}px ${MONO}`;
+      const uw = Math.min(c.measureText(url).width + fs * 2.4, ww * 0.56), ux = wx + ww / 2 - uw / 2;
+      c.fillStyle = '#fffdf8'; rr(c, ux, wy + chrome * 0.24, uw, chrome * 0.52, chrome * 0.26); c.fill();
+      c.strokeStyle = '#ddd6c6'; c.lineWidth = 1; c.stroke();
+      c.fillStyle = '#77736a'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(url, wx + ww / 2, wy + chrome * 0.5, uw - fs * 1.4);
+
+      // 왼쪽 코스 목록
+      const sbw = ww > 430 ? clamp(ww * 0.24, fs * 9, fs * 13) : 0;
+      if (sbw) {
+        c.fillStyle = '#f8f5ec'; c.fillRect(wx, wy + chrome, sbw, wh - chrome);
+        c.strokeStyle = '#e2dccd'; c.beginPath(); c.moveTo(wx + sbw, wy + chrome); c.lineTo(wx + sbw, wy + wh); c.stroke();
+        const sy = wy + chrome + fs * 2.1, rowH = fs * 2.25;
+        c.fillStyle = '#9a9589'; c.font = `700 ${fs * 0.66}px ${FONT}`; c.textAlign = 'left'; c.textBaseline = 'middle';
+        c.fillText('COURSES', wx + fs * 1.2, sy - fs * 1.1);
+        for (let i = 0; i < this.courses.length && sy + rowH * (i + 0.9) < wy + wh - fs * 5.2; i++) {
+          const [name, col] = this.courses[i], active = name === 'Python';
+          c.globalAlpha = open * ease(0.05 + i * 0.025, 0.14 + i * 0.025, p);
+          if (active) { c.fillStyle = '#e8edff'; rr(c, wx + fs * 0.5, sy + i * rowH, sbw - fs, rowH * 0.84, fs * 0.45); c.fill(); }
+          c.fillStyle = col; c.beginPath(); c.arc(wx + fs * 1.15, sy + i * rowH + rowH * 0.42, fs * 0.25, 0, 7); c.fill();
+          c.fillStyle = active ? '#2f5cff' : '#55524b'; c.font = `${active ? 700 : 500} ${fs * 0.78}px ${FONT}`;
+          c.fillText(name, wx + fs * 1.7, sy + i * rowH + rowH * 0.42);
+        }
+        c.globalAlpha = open;
+        if (wh > fs * 26) {
+          const by = wy + wh - fs * 2.5, bw = sbw - fs * 2.4;
+          c.fillStyle = '#77736a'; c.font = `600 ${fs * 0.7}px ${FONT}`; c.textAlign = 'left'; c.textBaseline = 'middle';
+          c.fillText('진도 68%', wx + fs * 1.2, by - fs * 0.8);
+          c.fillStyle = '#e2dccd'; rr(c, wx + fs * 1.2, by, bw, fs * 0.42, fs * 0.21); c.fill();
+          c.fillStyle = '#2f5cff'; rr(c, wx + fs * 1.2, by, bw * 0.68, fs * 0.42, fs * 0.21); c.fill();
+        }
+      }
+
+      // 오른쪽 강의와 IDE
+      const mx = wx + sbw, px = mx + fs * 1.25, pw = ww - sbw - fs * 2.5, hy = wy + chrome + fs * 1.15;
+      c.textAlign = 'left'; c.textBaseline = 'top';
+      c.fillStyle = '#8a857a'; c.font = `600 ${fs * 0.7}px ${FONT}`;
+      c.fillText('PYTHON · 07 제너레이터', px, hy);
+      const runW = fs * 4.0, runH = fs * 1.7, rx = px + pw - runW, title = '지연 평가로 무한 수열 다루기';
+      let tf = fs * 1.08; c.font = `700 ${tf}px ${FONT}`;
+      while (tf > fs * 0.7 && c.measureText(title).width > pw - runW - fs) { tf -= 0.4; c.font = `700 ${tf}px ${FONT}`; }
+      c.fillStyle = '#1b1b20'; c.fillText(title, px, hy + fs * 1.15);
+      const runOn = p > 0.5;
+      c.fillStyle = runOn ? '#2f5cff' : '#e5e0d3'; rr(c, rx, hy + fs * 0.25, runW, runH, runH / 2); c.fill();
+      c.fillStyle = runOn ? '#ffffff' : '#7b766b'; c.font = `700 ${fs * 0.74}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('▶ 실행', rx + runW / 2, hy + fs * 0.25 + runH / 2);
+
+      const codeY = hy + fs * 3.15, bottom = wy + wh - fs * 1.1;
+      const consoleH = Math.max(fs * 4.2, (bottom - codeY) * 0.27), codeH = bottom - codeY - consoleH - fs * 0.8;
+      if (codeH < fs * 4) { c.restore(); c.restore(); return; }
+      c.fillStyle = '#14161c'; rr(c, px, codeY, pw, codeH, fs * 0.65); c.fill();
+      c.save(); rr(c, px, codeY, pw, codeH, fs * 0.65); c.clip();
+      c.fillStyle = '#1c1f27'; c.fillRect(px, codeY, pw, fs * 2.05);
+      c.fillStyle = '#8b93a7'; c.font = `600 ${fs * 0.7}px ${MONO}`; c.textAlign = 'left'; c.textBaseline = 'middle';
+      c.fillText('main.py', px + fs * 1.2, codeY + fs * 1.02);
+      c.fillStyle = '#4e5568'; c.textAlign = 'right'; c.fillText('Python 3.14', px + pw - fs * 1.2, codeY + fs * 1.02);
+
+      const availableH = codeH - fs * 2.7;
+      const showLines = Math.max(5, Math.min(this.code.length, Math.floor(availableH / (fs * 1.35))));
+      const lines = this.code.slice(0, showLines);
+      const maxLen = Math.max(...lines.map((line) => line.reduce((n, [s]) => n + s.length, 0)));
+      const lh = Math.min(fs * 1.75, availableH / lines.length);
+      const codeTop = codeY + fs * 2.2 + Math.max(0, (codeH - fs * 2.2 - lines.length * lh) * 0.35);
+      const cfs = Math.max(8, Math.min(fs * 0.84, lh / 1.6, (pw - fs * 3.8) / Math.max(1, maxLen * 0.61)));
+      c.font = `500 ${cfs}px ${CODE}`;
+      const total = lines.reduce((n, line) => n + line.reduce((m, [s]) => m + s.length, 0), 0);
+      const typed = Math.floor(ease(0.08, 0.5, p) * total);
+      let used = 0, cursor = null;
+      for (let i = 0; i < lines.length; i++) {
+        const y = codeTop + i * lh + lh / 2;
+        c.fillStyle = '#4e5568'; c.font = `500 ${Math.min(cfs, fs * 0.72)}px ${MONO}`; c.textAlign = 'right'; c.textBaseline = 'middle';
+        c.fillText(String(i + 1), px + fs * 2.0, y);
+        let x = px + fs * 3.0;
+        c.textAlign = 'left'; c.font = `500 ${cfs}px ${CODE}`;
+        for (const [text, type] of lines[i]) {
+          if (used >= typed) { cursor = cursor || [x, y]; break; }
+          const s = text.slice(0, typed - used);
+          c.fillStyle = this.syn[type] || '#d6deeb'; c.fillText(s, x, y);
+          x += c.measureText(s).width; used += text.length;
+          if (s.length < text.length) { cursor = cursor || [x, y]; break; }
+        }
+        if (cursor) break;
+      }
+      if (cursor && p < 0.52 && Math.sin(t * 6) > 0) {
+        c.fillStyle = '#8fb0ff'; c.fillRect(cursor[0] + 1, cursor[1] - cfs * 0.65, Math.max(2, cfs * 0.12), cfs * 1.3);
+      }
+      c.restore();
+
+      // 실행 결과와 채점
+      const cy = codeY + codeH + fs * 0.8, lineFs = Math.min(fs * 0.78, consoleH * 0.27);
+      c.fillStyle = '#fbfaf5'; rr(c, px, cy, pw, consoleH, fs * 0.65); c.fill();
+      c.strokeStyle = '#e2dccd'; c.lineWidth = 1; c.stroke();
+      c.save(); rr(c, px, cy, pw, consoleH, fs * 0.65); c.clip();
+      const showTests = consoleH > fs * 5.2 && pw > fs * 20, testW = Math.min(pw * 0.42, fs * 10.5);
+      const inX = px + fs * 1.2, textW = showTests ? pw - testW - fs * 2.4 : pw - fs * 2.4;
+      c.font = `500 ${lineFs}px ${MONO}`; c.textAlign = 'left'; c.textBaseline = 'middle';
+      if (p > 0.52) { c.fillStyle = '#8a857a'; c.fillText('$ python main.py', inX, cy + Math.max(lineFs * 1.35, fs * 0.9)); }
+      if (p > 0.58) {
+        c.fillStyle = '#0f8a53';
+        c.fillText('0 1 1 2 3 5 8 13', inX, cy + Math.max(lineFs * 1.35, fs * 0.9) + Math.min(fs * 1.55, consoleH * 0.33), textW);
+      }
+      if (showTests) {
+        const tx = px + pw - testW, ty0 = cy + fs * 2.6, rowH = Math.min(fs * 1.5, (consoleH - fs * 3.2) / 3);
+        c.strokeStyle = '#e8e2d5'; c.beginPath(); c.moveTo(tx - fs * 0.8, cy + fs * 0.8); c.lineTo(tx - fs * 0.8, cy + consoleH - fs * 0.8); c.stroke();
+        c.fillStyle = '#0f7a4a'; c.font = `700 ${fs * 0.7}px ${FONT}`; c.fillText('테스트 3/3', tx, cy + fs * 1.25);
+        ['문법 검사', '예제 실행', '과제 채점'].forEach((label, i) => {
+          const k = ease(0.58 + i * 0.04, 0.65 + i * 0.04, p);
+          if (k <= 0) return;
+          const ty = ty0 + i * rowH;
+          c.globalAlpha = open * k;
+          c.strokeStyle = '#0f8a53'; c.lineWidth = Math.max(1.4, fs * 0.12); c.lineCap = 'round'; c.lineJoin = 'round';
+          c.beginPath(); c.moveTo(tx + fs * 0.2, ty); c.lineTo(tx + fs * 0.5, ty + fs * 0.28); c.lineTo(tx + fs * 0.95, ty - fs * 0.3); c.stroke();
+          c.fillStyle = '#55524b'; c.font = `500 ${fs * 0.72}px ${FONT}`; c.fillText(label, tx + fs * 1.35, ty);
+        });
+      }
+      c.restore();
+      c.restore(); c.restore();
     },
   };
 
@@ -398,7 +557,7 @@
   };
 
   // ---------- 엔진 ----------
-  const defs = { jelly, seoul, atlas, agentlab, news, side, equestrian };
+  const defs = { jelly, hub, seoul, atlas, agentlab, news, side, equestrian };
   const scenes = [...document.querySelectorAll('.pin[data-scene]')].map((pin) => {
     const canvas = pin.querySelector('canvas');
     return { pin, canvas, ctx: canvas.getContext('2d'), def: defs[pin.dataset.scene], state: {}, w: 0, h: 0, p: 0, sp: reduce ? 0.86 : 0, visible: false, ptr: null };

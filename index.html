@@ -60,6 +60,7 @@
 
     <ol class="index" aria-label="프로젝트 바로가기">
       <li><a href="#jelly" data-c="jelly"><b>젤리 게임즈</b><span>링크 하나로 같이 하는 웹게임 <span data-stat="jelly.games">20</span>종</span></a></li>
+      <li><a href="#hub" data-c="hub"><b>Programming Hub</b><span>읽고 실행하고 채점받는 학습 플랫폼</span></a></li>
       <li><a href="#agentlab" data-c="agentlab"><b>AgentLab</b><span>에이전트를 배우고 설계하는 곳</span></a></li>
       <li><a href="#news" data-c="news"><b>LLM · Agent News</b><span>매일 아침 고른 기술 토픽 20개</span></a></li>
       <li><a href="#seoul" data-c="seoul"><b>젤리 서울 러너</b><span>실시간 공공데이터로 만든 서울</span></a></li>
@@ -120,6 +121,30 @@
           <p class="role"><b>맡은 일</b> 문제 정의, 규칙과 보상 수치, 배포 기준, 검수와 운영. 동기 20여 명의 의견 100건 이상을 버그 → 불공정 → 편의 → 새 기능 순으로 처리해 대부분 당일 배포했습니다.</p>
           <ul class="tags"><li>three.js 0.169</li><li>Node.js</li><li>WebSocket</li><li>Docker</li><li>Fly.io</li><li>OpenAI API</li><li>Claude Code</li></ul>
           <p class="links"><a class="go" href="https://jelly-city.fly.dev" rel="noopener" target="_blank">게임 하러 가기</a><a href="https://github.com/flashattention/jelly-city/blob/main/docs/metrics.md" rel="noopener" target="_blank">운영 지표</a><a href="https://github.com/flashattention/jelly-city" rel="noopener" target="_blank">GitHub 저장소</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="pin" id="hub" data-scene="hub" aria-labelledby="hub-title">
+      <article class="card card-hub">
+        <div class="scene"><canvas aria-hidden="true"></canvas></div>
+        <div class="copy">
+          <p class="kind">한국어 프로그래밍 학습 플랫폼 · 공개 서비스</p>
+          <h2 id="hub-title">Programming Hub</h2>
+          <p class="sum">읽고, 바로 실행하고, 채점받으며 배우는 한국어 프로그래밍 학습 플랫폼입니다. FDE·Claude·AI Agent·Python·Rust·TypeScript·RAG·NLP·CS 기본기까지 <span data-stat="hub.courses">14</span>개 코스가 있고, 모든 강의 옆 Monaco IDE에서 예제 실행과 과제 채점을 설치·가입 없이 끝냅니다.</p>
+          <dl class="facts">
+            <div><dt>코스</dt><dd><span data-stat="hub.courses">14</span>개 · 강의 <span data-stat="hub.lessons">481</span>개 · <span data-stat="hub.hours">428</span>시간+</dd></div>
+            <div><dt>실행</dt><dd>Python 3.14, Rust 2024, TypeScript·JavaScript, bash, SQL</dd></div>
+            <div><dt>구성</dt><dd>Next.js 16 · FastAPI 실행 서버 · Monaco IDE</dd></div>
+            <div><dt>저장</dt><dd>진도·퀴즈 답안·API 키는 브라우저에만</dd></div>
+          </dl>
+          <ul class="wins">
+            <li><b>격리 실행</b> 공개 서버에서 임의 코드를 돌리므로 실행마다 별도 프로세스와 임시 작업 공간을 만들고, 시간·CPU·메모리 한도와 외부 네트워크 차단을 둡니다. LLM 실습은 API 키가 없으면 결정적 Mock으로 동작해 실습이 끊기지 않습니다.</li>
+            <li><b>검증한 콘텐츠</b> 강의마다 설명·퀴즈·예제·과제를 두고 제출 코드를 테스트로 채점합니다. 집필한 강의는 저장소의 내용 검사 스크립트와 Mermaid 검사로 예제와 도형 문법을 확인한 뒤 배포합니다.</li>
+          </ul>
+          <p class="role"><b>맡은 일</b> 커리큘럼과 집필 기준 설계, 제품·화면 기획, 강의와 코드 검수. 구현은 AI 코딩 에이전트와 함께 했습니다.</p>
+          <ul class="tags"><li>Next.js</li><li>React</li><li>Monaco</li><li>FastAPI</li><li>Tailwind CSS</li><li>Fly.io</li><li>Vercel</li></ul>
+          <p class="links"><a class="go" href="https://programming-hub-mauve.vercel.app/" rel="noopener" target="_blank">직접 배우기</a><a href="https://github.com/flashattention/programming-hub" rel="noopener" target="_blank">GitHub 저장소</a></p>
         </div>
       </article>
     </section>
