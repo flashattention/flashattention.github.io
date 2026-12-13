@@ -45,6 +45,7 @@ ul, ol { list-style: none; }
 .index span { display: block; font-size: 14px; color: var(--ink-2); margin-top: 2px; }
 .index [data-c='jelly'] { --c: #ff5d8f; }
 .index [data-c='hub'] { --c: #4f7cff; }
+.index [data-c='legal'] { --c: #6fc3ff; }
 .index [data-c='seoul'] { --c: #f08a24; }
 .index [data-c='atlas'] { --c: #3aa7c9; }
 .index [data-c='agentlab'] { --c: #ffffff; }
@@ -83,6 +84,17 @@ a.go:hover { transform: translateY(-2px); }
 .card-hub h2 { font-weight: 800; letter-spacing: -0.04em; }
 .card-hub .wins li:nth-child(2n) { border-left-color: #0f8a53; }
 .card-hub .wins li:nth-child(2n) b { color: #0f7a4a; }
+/* Lawyer in Ægent: 장면 없이 내용으로만 채우는 프로젝트 카드 */
+.legal-pin { height: auto; margin-bottom: 18px; }
+.legal-pin .card { position: relative; top: 0; height: auto; min-height: 0; grid-template-columns: 1fr; }
+.card-legal { --card-bg: #0d1722; --card-ink: #f2f6fa; --card-muted: #9fb0c0; --card-line: #263748; --card-accent: #6fc3ff; --card-on-accent: #05131f; background: radial-gradient(130% 130% at 12% 0%, #17293b 0%, #0d1722 58%); }
+.card-legal h2 { font-size: clamp(28px, 3.2vw, 46px); letter-spacing: -0.035em; }
+.card-legal .copy { justify-content: flex-start; }
+.card-legal .sum { max-width: 82ch; }
+.card-legal .grid article { background: rgba(255,255,255,.045); border: 1px solid var(--card-line); }
+.card-legal .grid .meta { color: var(--card-accent); }
+.card-legal .grid h3 { color: var(--card-ink); }
+.card-legal .grid p { color: var(--card-muted); }
 .card-seoul { --card-bg: #0d1430; --card-ink: #f1f3ff; --card-muted: #a9b2d6; --card-line: #2a3564; --card-accent: #ffc857; --card-on-accent: #1a1405; }
 .card-atlas { --card-bg: #e9f0ee; --card-ink: #14303f; --card-muted: #4e6873; --card-line: #c2d2d0; --card-accent: #17627c; }
 .card-atlas h2 { font-weight: 600; }
@@ -195,6 +207,9 @@ body span[data-stat] { display: inline; margin: 0; font: inherit; color: inherit
 .grid p { font-size: 15px; color: var(--ink-2); }
 .grid .tags li { --card-line: var(--line); --card-muted: var(--ink-2); }
 .grid article > a { font-size: 14px; font-weight: 600; text-underline-offset: 4px; margin-top: auto; }
+@media (min-width: 1600px) {
+  .legal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 /* 이력 보강 */
 .cols span a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
