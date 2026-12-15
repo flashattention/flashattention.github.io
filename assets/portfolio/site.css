@@ -95,6 +95,7 @@ a.go:hover { transform: translateY(-2px); }
 .card-legal .grid .meta { color: var(--card-accent); }
 .card-legal .grid h3 { color: var(--card-ink); }
 .card-legal .grid p { color: var(--card-muted); }
+.card-legal .grid p > b { color: #fff; }
 .card-seoul { --card-bg: #0d1430; --card-ink: #f1f3ff; --card-muted: #a9b2d6; --card-line: #2a3564; --card-accent: #ffc857; --card-on-accent: #1a1405; }
 .card-atlas { --card-bg: #e9f0ee; --card-ink: #14303f; --card-muted: #4e6873; --card-line: #c2d2d0; --card-accent: #17627c; }
 .card-atlas h2 { font-weight: 600; }
