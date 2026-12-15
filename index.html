@@ -65,8 +65,8 @@
       <li><a href="#news" data-c="news"><b>LLM · Agent News</b><span>매일 아침 고른 기술 토픽 20개</span></a></li>
       <li><a href="#jelly" data-c="jelly"><b>젤리 게임즈</b><span>링크 하나로 같이 하는 웹게임 <span data-stat="jelly.games">20</span>종(메인 화면 게임 카드 기준, 서울 러너 제외)</span></a></li>
       <li><a href="#seoul" data-c="seoul"><b>젤리 서울 러너</b><span>실시간 공공데이터로 만든 서울</span></a></li>
-      <li><a href="#atlas" data-c="atlas"><b>Latent Atlas</b><span>돌려 보는 머신러닝 도감</span></a></li>
       <li><a href="#equestrian" data-c="equestrian"><b>Equestrian: Fourbridge</b><span>말을 키우고 달리는 3D RPG</span></a></li>
+      <li><a href="#atlas" data-c="atlas"><b>Latent Atlas</b><span>돌려 보는 머신러닝 도감</span></a></li>
       <li><a href="#side" data-c="side"><b>사이드 게임</b><span>장르를 바꿔 만든 3D 웹게임 3편</span></a></li>
     </ol>
   </section>
@@ -260,26 +260,6 @@
       </article>
     </section>
 
-    <section class="pin" id="atlas" data-scene="atlas" aria-labelledby="atlas-title">
-      <article class="card card-atlas">
-        <div class="scene"><canvas aria-hidden="true"></canvas></div>
-        <div class="copy">
-          <p class="kind">학습 사이트</p>
-          <h2 id="atlas-title">Latent Atlas</h2>
-          <p class="sum">선형 회귀부터 Mamba까지, 머신러닝 개념을 돌려 볼 수 있는 3D 그림으로 정리한 도감입니다. 개념마다 설명, 쓰임새, 산업 사례, Python 코드가 붙어 있고, 본문의 기술 용어를 누르면 그 개념으로 이어집니다.</p>
-          <dl class="facts">
-            <div><dt>개념</dt><dd><span data-stat="atlas.concepts">294</span>개, <span data-stat="atlas.chapters">18</span>장</dd></div>
-            <div><dt>부록</dt><dd>용어 <span data-stat="atlas.terms">150</span>개, <span data-stat="atlas.termChapters">7</span>장</dd></div>
-            <div><dt>언어</dt><dd><span data-stat="atlas.langs">12</span>개, 브라우저 언어로 자동 선택</dd></div>
-            <div><dt>그림</dt><dd>전부 회전하는 3D</dd></div>
-          </dl>
-          <p class="role"><b>맡은 일</b> 콘텐츠 구성과 기획, 사용 경험 설계, 설명과 코드 검수. 구현은 AI 코딩 에이전트와 함께 했습니다. NLP 연구에서 쌓은 개념 이해를 남이 쓸 수 있는 형태로 만든 프로젝트입니다.</p>
-          <ul class="tags"><li>three.js</li><li>Python 빌드</li><li>Vercel</li></ul>
-          <p class="links"><a class="go" href="https://latent-atlas-pied.vercel.app/" rel="noopener" target="_blank">도감 펼치기</a><a href="https://github.com/flashattention/latent-atlas" rel="noopener" target="_blank">GitHub 저장소</a></p>
-        </div>
-      </article>
-    </section>
-
     <section class="pin" id="equestrian" data-scene="equestrian" aria-labelledby="equestrian-title">
       <article class="card card-equestrian">
         <div class="scene"><canvas aria-hidden="true"></canvas></div>
@@ -300,6 +280,26 @@
           <p class="role"><b>맡은 일</b> 기획, 아트 디렉션(외형 시안을 그림으로 주고받으며 확정), 요구사항 점검표와 화면 검수. 구현은 AI 코딩 에이전트와 함께 하고 있습니다.</p>
           <ul class="tags"><li>three.js</li><li>TypeScript</li><li>Vite</li><li>Vercel</li><li>Claude Code</li></ul>
           <p class="links"><a class="go" href="https://equestrian-fourbridge.vercel.app" rel="noopener" target="_blank">데모 해 보기</a></p>
+        </div>
+      </article>
+    </section>
+
+    <section class="pin" id="atlas" data-scene="atlas" aria-labelledby="atlas-title">
+      <article class="card card-atlas">
+        <div class="scene"><canvas aria-hidden="true"></canvas></div>
+        <div class="copy">
+          <p class="kind">학습 사이트</p>
+          <h2 id="atlas-title">Latent Atlas</h2>
+          <p class="sum">선형 회귀부터 Mamba까지, 머신러닝 개념을 돌려 볼 수 있는 3D 그림으로 정리한 도감입니다. 개념마다 설명, 쓰임새, 산업 사례, Python 코드가 붙어 있고, 본문의 기술 용어를 누르면 그 개념으로 이어집니다.</p>
+          <dl class="facts">
+            <div><dt>개념</dt><dd><span data-stat="atlas.concepts">294</span>개, <span data-stat="atlas.chapters">18</span>장</dd></div>
+            <div><dt>부록</dt><dd>용어 <span data-stat="atlas.terms">150</span>개, <span data-stat="atlas.termChapters">7</span>장</dd></div>
+            <div><dt>언어</dt><dd><span data-stat="atlas.langs">12</span>개, 브라우저 언어로 자동 선택</dd></div>
+            <div><dt>그림</dt><dd>전부 회전하는 3D</dd></div>
+          </dl>
+          <p class="role"><b>맡은 일</b> 콘텐츠 구성과 기획, 사용 경험 설계, 설명과 코드 검수. 구현은 AI 코딩 에이전트와 함께 했습니다. NLP 연구에서 쌓은 개념 이해를 남이 쓸 수 있는 형태로 만든 프로젝트입니다.</p>
+          <ul class="tags"><li>three.js</li><li>Python 빌드</li><li>Vercel</li></ul>
+          <p class="links"><a class="go" href="https://latent-atlas-pied.vercel.app/" rel="noopener" target="_blank">도감 펼치기</a><a href="https://github.com/flashattention/latent-atlas" rel="noopener" target="_blank">GitHub 저장소</a></p>
         </div>
       </article>
     </section>
